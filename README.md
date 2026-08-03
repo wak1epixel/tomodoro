@@ -52,4 +52,4 @@ g++ -std=c++23 Tomodoro.cpp -o tomodoro
 - Requires a terminal window size of at least > 39x6~. Any smaller than this and the timer will visually glitch A LOT, but rest assured that if you glitch it then resize the window, give it a second, and it will fix/recenter itself. 
 
 - I am not cracked enough yet to implement multiple user arguments in the same line as when you run the program, so apologies for that.
-- There is currently no function that lets the user reset the timer or add more time. 
+- There is currently no function that lets the user reset the ongoing timer or add more time to it. Both timers are fixed from 1-100 minutes based on the prompt at the start.
