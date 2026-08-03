@@ -19,8 +19,10 @@ Written in C++
 git clone https://github.com/wak1epixel/tomodoro.git
 cd tomodoro
 g++ -std=c++23 Tomodoro.cpp -o tomodoro
+mkdir -p ~/.local/bin 
+cp tomodoro ~/.local/bin/   # Make sure ~/.local/bin is on your PATH
 
-./tomodoro   # to run
+tomodoro   # to run
 ```
 
 ## Dependencies
@@ -37,7 +39,7 @@ g++ -std=c++23 Tomodoro.cpp -o tomodoro
 
 ## Usage
 
-- After compiling with g++, simply run it with ./tomodoro then you will be prompted to choose your timers 
+- After compiling with g++, copy the binary to ~/.local/bin/ then simply run it with tomodoro then you will be prompted to choose your timers 
 
 - U might have a vim moment trying to exit the program but its just the standard Ctrl + C to end the program, since it runs on an infinite loop switching between timers, bad design on my part.
 
