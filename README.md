@@ -1,6 +1,6 @@
 # Tomodoro
 
-A minimal pomodoro timer that runs in the terminal for Linux and macOS.
+A minimal pomodoro timer that runs in the terminal for Linux, macOS, and Windows.
 Written in C++
 
 ## Work Timer
@@ -15,6 +15,8 @@ Written in C++
 
 ## To build/compile/run
 
+**On Linux and macOS:**
+
 ```bash
 git clone https://github.com/wak1epixel/tomodoro.git
 cd tomodoro
@@ -23,6 +25,15 @@ mkdir -p ~/.local/bin
 cp tomodoro ~/.local/bin/   # Make sure ~/.local/bin is on your PATH
 
 tomodoro   # to run
+```
+
+**On Windows** (needs g++, e.g. from MSYS2), in PowerShell:
+
+```powershell
+git clone https://github.com/wak1epixel/tomodoro.git
+cd tomodoro
+g++ -std=c++23 Tomodoro.cpp -o tomodoro.exe
+.\tomodoro.exe   # to run
 ```
 
 ## Dependencies
@@ -34,24 +45,18 @@ tomodoro   # to run
 **FOR MAC**
 - macOS uses osascript natively so no installations needed afaik 
 
+**FOR WINDOWS**
+- no dependencies needed, but the popup won't show if you have notifications off (the sound still plays)
+
 **GENERAL**
 - the program might not work properly in older terminals (e.g. default macOS terminal), so you might need to get a more modern terminal emulator like kitty, wezterm, alacritty, etc. (program was tested primarily on kitty)
+- edit: seems to work fine on powershell 7.6.7 upon adding windows support
 
 ## Usage
 
 - After compiling with g++, copy the binary to ~/.local/bin/ then simply run it with tomodoro then you will be prompted to choose your timers 
 
-- U might have a vim moment trying to exit the program but its just the standard Ctrl + C to end the program, since it runs on an infinite loop switching between timers, bad design on my part.
+- Ctrl + c to exit (to be fixed)
 
-## Disclaimers
+- The limit for both the work and rest timers that you can set is 100 minutes
 
-- This is my first C++ project and first repository
-
-- The program runs on Linux and macOS ONLY
-
-- The limit for both the work and rest timers that you can set is 100 minutes, SURELY that should suffice.
-
-- Requires a terminal window size of at least > 39x6~. Any smaller than this and the timer will visually glitch A LOT, but rest assured that if you glitch it then resize the window, give it a second, and it will fix/recenter itself. 
-
-- I am not cracked enough yet to implement multiple user arguments in the same line as when you run the program, so apologies for that.
-- There is currently no function that lets the user reset the ongoing timer or add more time to it. Both timers are fixed from 1-100 minutes based on the prompt at the start.
